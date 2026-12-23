@@ -22,6 +22,6 @@ app.use('/api/public', publicRoutes);
 app.use('/api/auth', authRoutes);       
 app.use('/api/teacher', teacherRoutes); 
 app.use('/api/student', studentRoutes);
-app.use('/api/posts', postRoutes);       // <-- Added Class Feed Post routes
+app.use('/api/posts', postRoutes);      
 
 export default app; 

@@ -6,8 +6,6 @@ import { requireCompletedProfile } from '../middlewares/profileGuard.middleware'
 import { saveVocabulary } from '../controllers/vocabulary.controller';
 import { upload } from '../config/cloudinary.config';
 
-
-
 // import { authenticate, authorizeRole } from '../middlewares/auth.middleware'; // Assuming standard auth middleware
 import {
   upsertTutorProfile,
@@ -19,7 +17,7 @@ import {
 
 
 const router = Router();
- 
+
 
 router.use(authenticate, authorize('teacher'));
 router.use(requireRole(['teacher', 'admin']));

@@ -15,12 +15,10 @@ export const register = async (req: Request, res: Response): Promise<void> => {
       return;
     }
     
-const salt = await bcrypt.genSalt(10);
-const hashedPassword = await bcrypt.hash(password, salt);
     const user = await User.create({ name, email,   password: password, // Use the hashed password
  role, nativeLanguage, targetLanguage });
     const token = jwt.sign({ id: user._id, role: user.role }, JWT_SECRET,
-       { expiresIn: '7d' }
+       {expiresIn: '7d'}
 
     );
 
