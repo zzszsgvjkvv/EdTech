@@ -25,7 +25,6 @@ import {
   getStudentAppointmentChat,
 } from '../controllers/student-tutoring.controller';
 import { sendAiMessage } from '../controllers/ai.controller';
-import aiRoutes from '../features/ai/ai.routes'; // adjust relative path to your project
 
 const router = Router();
 
@@ -61,7 +60,6 @@ router.post('/ai-chat', optionalAuth, enforceAiChatLimits, (req, res) => {
     isGuest: !req.user
   });
 });
-router.use('/ai', aiRoutes);
 router.post('/vocabulary/generate-ai', generateStickFigureImage);
 router.post('/vocabulary/generate', generateCategoryVocabulary);
 router.post('/conversations/:id/messages', sendAiMessage);
