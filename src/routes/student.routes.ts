@@ -49,11 +49,11 @@ const optionalAuth = (req: any, res: any, next: any) => {
 router.use(authenticate, requireRole(['student']));
 router.get('/categories', getCategories);
 router.post('/categories', createCategory);
-router.delete('/categories', deleteCategory);
+router.delete('/categories/:id', deleteCategory);
 router.patch('/categories', updateCategory);
 router.get('/conversations', getConversations);
 router.post('/conversations', createConversation);
-router.post('/conversations', deleteConversation);
+router.delete('/conversations/:id', deleteConversation);
 router.get('/conversations/:id/messages', getMessages);
 router.post('/ai-chat', optionalAuth, enforceAiChatLimits, (req, res) => {
   res.status(200).json({
